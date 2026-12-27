@@ -1,63 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#15112a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Controle · Boliche da Galera</title>
-<link rel="stylesheet" href="./styles.css">
-<script type="module" src="./controle.js"></script>
-</head>
-<body class="mobile">
-<main class="controller">
-  <div class="brand"><span class="brand-icon" aria-hidden="true">●</span><span>Boliche <em>da Galera</em></span></div>
-  <div class="mobile-bar">
-    <div id="link" class="link-status">Conectando…</div>
-    <button id="fullscreen" class="quiet" type="button">⛶ Tela cheia</button>
-  </div>
-  <p id="fullscreen-note" class="fullscreen-note" hidden>No iPhone, use Compartilhar → Adicionar à Tela de Início → Abrir como App da Web para jogar sem a barra do Safari.</p>
-  <form id="join" class="panel mobile-panel">
-    <h1>Entre na pista</h1>
-    <label for="code">Código na TV</label>
-    <input id="code" maxlength="6" required pattern="[A-Fa-f0-9]{6}" autocapitalize="characters" autocomplete="off" spellcheck="false">
-    <button class="primary">Entrar na sala</button>
-  </form>
-  <section id="remote" class="panel mobile-panel remote" hidden>
-    <div class="section-head"><h1 id="player-name"></h1><button id="rename" class="quiet" type="button">Editar nome</button></div>
-    <form id="rename-form" class="rename-form" hidden>
-      <label for="name">Seu nome</label>
-      <input id="name" maxlength="18" required autocomplete="nickname">
-      <button class="quiet" type="submit">Salvar</button>
-    </form>
-    <p id="turn-status" role="status">Aguardando a partida</p>
-    <button id="motion" class="quiet motion-toggle" type="button" aria-pressed="false">Ativar movimento</button>
-    <span id="mode" class="control-mode">Controle por toque</span>
-    <p id="motion-note" class="small"></p>
-    <div id="gesture-pad" class="gesture-pad" aria-hidden="true">
-      <div class="gesture-guide"><span></span><span></span><span></span></div>
-      <div class="remote-ball"><i></i><i></i><i></i></div>
-      <span id="pad-hint" class="pad-hint">Deslize para cima para lançar</span>
-    </div>
-    <label for="aim">Mira <output id="aim-text">Centro</output></label>
-    <input id="aim" type="range" min="-100" max="100" value="0" aria-label="Mira">
-    <div id="power-wrap">
-      <label for="power">Força no botão <output id="power-text" for="power">72%</output></label>
-      <input id="power" type="range" min="25" max="100" value="72" aria-label="Força">
-    </div>
-    <button id="throw" class="primary" type="button" disabled>Arremessar</button>
-    <button id="calibrate" class="quiet" type="button" hidden>Centralizar mira</button>
-    <div id="motion-action" class="motion-action" hidden>
-      <button id="motion-trigger" class="motion-trigger" type="button" aria-pressed="false" aria-describedby="motion-help" disabled>
-        <span class="trigger-ball" aria-hidden="true"><i></i><i></i><i></i></span>
-        <strong id="trigger-label">Segure aqui</strong>
-      </button>
-      <p id="motion-help">Segure, balance e solte o polegar no fim do gesto.</p>
-    </div>
-  </section>
-  <p id="error" class="error" role="alert"></p>
-  <button id="retry" class="quiet" type="button" hidden>Tentar novamente</button>
-</main>
-</body>
+<title>Controle do Boliche</title>
+<script>location.replace('./boliche/controle.html' + location.search + location.hash)</script>
+<p><a href="./boliche/controle.html">Abrir controle do Boliche</a></p>
 </html>

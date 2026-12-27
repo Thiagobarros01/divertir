@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#20163e"><title>Mesa de UNO · TV</title><link rel="stylesheet" href="./style.css"></head>
+<body class="tv">
+<header class="top"><a class="logo" href="./">MESA DE <b>UNO</b><i aria-hidden="true">✦</i></a><div class="game-links"><a href="../">← Jogos</a><button id="fullscreen" class="secondary">⛶ Tela cheia</button></div></header>
+<main class="layout">
+  <section class="stage" aria-label="Mesa do jogo">
+    <div class="felt"></div>
+    <div id="seats" class="seats"></div>
+    <div class="middle">
+      <div id="welcome"><div class="splash-cards" aria-hidden="true"><span>7</span><span>✦</span><span>+2</span></div><h1>Quem vai gritar<br><em>UNO?</em></h1><p>2 a 6 jogadores</p></div>
+      <div id="table" hidden>
+        <div id="current-turn" class="turn-pill"></div>
+        <div class="piles"><div><div class="card back"><b>✦</b></div><small>Compra</small></div><div><div id="discard"></div><small>Descarte</small></div></div>
+        <div class="table-meta"><span id="direction"></span><span id="color"></span></div>
+      </div>
+    </div>
+    <p id="announcement" class="announcement" role="status" hidden></p>
+  </section>
+  <aside class="panels">
+    <section id="pairing" class="panel"><h2>Entre na mesa</h2><p>Escaneie com a câmera. Suas cartas aparecem no seu celular.</p>
+      <a id="qr-link" hidden target="_blank" rel="noopener"><img id="qr" alt="QR para entrar na mesa"></a>
+      <p id="connection" role="status">Preparando a sala…</p>
+      <button id="retry" class="secondary" hidden>Tentar novamente</button>
+    </section>
+    <section class="panel"><div class="row"><h2 id="table-title">Jogadores</h2><span id="count" class="chip">0 / 6</span></div>
+      <ul id="players"></ul><button id="start" disabled>Começar partida</button>
+    </section>
+    <details class="panel"><summary>Regras da mesa</summary><p>Baralho clássico de 108 cartas. Uma carta por turno. +2 e +4 fazem perder a vez. O +4 pode ser desafiado. Pontos acumulados até 500.</p><a href="https://service.mattel.com/instruction_sheets/W2085-UNO.pdf" target="_blank" rel="noopener">Manual do UNO clássico</a></details>
+  </aside>
+</main>
+<script src="./vendor/peerjs.min.js"></script><script type="module" src="./tv.js"></script>
+</body></html>

@@ -1,4 +1,4 @@
-import { createRooms } from './docs/salas.js'
+import { createRooms } from './docs/boliche/salas.js'
 import http from 'node:http'
 import https from 'node:https'
 import { networkInterfaces } from 'node:os'
@@ -15,16 +15,11 @@ const localIP = process.env.BOLICHE_IP || lan.find(ip => ip.address.startsWith('
 const port = Number(process.env.PORT || 3000)
 const securePort = Number(process.env.HTTPS_PORT || 3443)
 const publicOrigin = process.env.BOLICHE_PUBLIC_URL ? new URL(process.env.BOLICHE_PUBLIC_URL).origin : ''
-const files = {
-  '/': ['index.html', 'text/html'], '/controle': ['controle.html', 'text/html'],
-  '/styles.css': ['styles.css', 'text/css'], '/tv.js': ['tv.js', 'text/javascript'],
-  '/controle.js': ['controle.js', 'text/javascript'], '/pista.js': ['pista.js', 'text/javascript'],
-  '/regras.js': ['regras.js', 'text/javascript'], '/conexao.js': ['conexao.js', 'text/javascript'],
-  '/tela-cheia.js': ['tela-cheia.js', 'text/javascript'], '/config.js': ['config.js', 'text/javascript'],
-  '/fisica.js': ['fisica.js', 'text/javascript'],
-  '/peer-transport.js': ['peer-transport.js', 'text/javascript'], '/salas.js': ['salas.js', 'text/javascript'],
-  '/peerjs.min.js': ['peerjs.min.js', 'text/javascript'], '/qrcode.mjs': ['qrcode.mjs', 'text/javascript'],
-  '/index.html': ['index.html', 'text/html'], '/controle.html': ['controle.html', 'text/html']
+const mime = {
+  html:'text/html; charset=utf-8', css:'text/css; charset=utf-8',
+  js:'text/javascript; charset=utf-8', mjs:'text/javascript; charset=utf-8',
+  png:'image/png', webp:'image/webp', txt:'text/plain; charset=utf-8',
+  webmanifest:'application/manifest+json'
 }
 const tls = process.env.TLS_KEY && process.env.TLS_CERT ? {
   key: readFileSync(process.env.TLS_KEY),
@@ -39,6 +34,15 @@ async function serve(req, res) {
       res.setHeader('Content-Type', 'application/json')
       return res.end(JSON.stringify({ localIP, publicOrigin }))
     }
+    if (url.pathname === '/uno/runtime.json') {
+      res.setHeader('Content-Type', 'application/json')
+      return res.end(JSON.stringify({ address:localIP }))
+    }
+    if (['/boliche','/motion-fight','/uno','/controle'].includes(url.pathname)) {
+      const target=url.pathname==='/controle'?'/boliche/controle.html':url.pathname+'/'
+      res.writeHead(302,{Location:target+url.search})
+      return res.end()
+    }
     if (url.pathname === '/qr') {
       const value = url.searchParams.get('url') || ''
       if (value.length > 512 || !/^https?:\/\//.test(value)) {
@@ -48,10 +52,11 @@ async function serve(req, res) {
       res.setHeader('Content-Type', 'image/png')
       return res.end(await QRCode.toBuffer(value, { width: 280, margin: 2, errorCorrectionLevel: 'M' }))
     }
-    const entry = req.method === 'GET' && files[url.pathname]
-    if (Array.isArray(entry)) {
-      const body = await readFile(new URL('./docs/' + entry[0], import.meta.url))
-      res.setHeader('Content-Type', entry[1] + '; charset=utf-8')
+    const pathname=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname
+    const type=mime[pathname.split('.').at(-1)]
+    if (req.method==='GET' && type && /^\/(?:[\w-]+\/)*[\w.-]+$/.test(pathname)) {
+      const body = await readFile(new URL('./docs' + pathname, import.meta.url))
+      res.setHeader('Content-Type', type)
       return res.end(body)
     }
     res.writeHead(404)

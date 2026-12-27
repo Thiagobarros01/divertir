@@ -113,7 +113,7 @@ async function pairing() {
     } else if (location.protocol === 'http:' && relay.origin === location.origin) {
       const config = await fetch(new URL('/config', relay)).then(response => response.json())
       if (config.publicOrigin?.startsWith('https://')) {
-        url = new URL('/controle.html', config.publicOrigin)
+        url = new URL(url.pathname, config.publicOrigin)
       } else if (loopback) {
         if (!config.localIP || config.localIP === 'localhost') throw new Error('Rede indisponível')
         url.hostname = config.localIP

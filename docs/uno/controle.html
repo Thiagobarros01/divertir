@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#20163e"><title>Mesa de UNO · Minha mão</title><link rel="stylesheet" href="./style.css"></head>
+<body class="phone"><main class="controller">
+  <header class="top"><a class="logo" href="./">MESA DE <b>UNO</b><i>✦</i></a><span id="connection" role="status">Conectando…</span></header>
+  <form id="join" class="panel join" hidden>
+    <h1>Senta aí!</h1><label for="name">Como você se chama?</label><input id="name" maxlength="18" autocomplete="nickname" required placeholder="Seu nome">
+    <fieldset><legend>Escolha seu boneco ou deixe a mesa escolher</legend><div id="avatar-options"></div></fieldset>
+    <button>Entrar na mesa</button>
+  </form>
+  <section id="waiting" class="panel" hidden><div id="my-avatar"></div><h2>Você sentou na mesa!</h2><p>Aguarde o início da partida na TV.</p></section>
+  <section id="game" hidden>
+    <div class="status-strip"><div class="turn-info"><div id="player-mark"></div><strong id="turn"></strong><p id="event" role="status"></p></div><div id="top-card"></div></div>
+    <p id="error" role="alert" hidden></p>
+    <section class="panel hand-panel"><div class="row"><h2>Minha mão</h2><span id="hand-count" class="chip"></span></div><p id="hand-hint"></p><div id="hand" aria-label="Suas cartas"></div></section>
+    <div id="options"></div>
+    <dialog id="palette"><h2>Qual vai ser a cor?</h2><div id="colors"></div><button id="cancel" class="secondary" type="button">Cancelar</button></dialog>
+  </section>
+</main><script src="./vendor/peerjs.min.js"></script><script type="module" src="./phone.js"></script></body></html>
