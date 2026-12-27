@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15112a">
+<title>Boliche da Galera</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./tv.js"></script>
+</head>
+<body class="tv" data-phase="lobby">
+<header class="masthead">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">●</span><span>Boliche <em>da Galera</em></span></div>
+  <div class="tv-settings">
+    <button id="aim-assist" class="quiet" type="button" aria-label="Mira assistida" aria-pressed="true">Mira com ajuda</button>
+    <button id="fullscreen" class="quiet" type="button">⛶ Tela cheia</button>
+  </div>
+</header>
+<main class="dashboard">
+  <section class="arena" aria-label="Pista de boliche">
+    <canvas id="lane" width="1160" height="620" aria-label="Pista animada com bola e dez pinos"></canvas>
+    <div id="ready-badge" class="ready-badge" aria-hidden="true" hidden>Balance e solte</div>
+    <div id="pin-map" class="pin-map" hidden aria-label="Pinos em pé"></div>
+    <div id="callout" class="callout" role="status" aria-live="polite"></div>
+    <div id="shot-panel" class="arena-footer" hidden>
+      <div><span id="shot-frame" class="shot-frame"></span><strong id="turn"></strong></div>
+      <div class="arena-instructions"><span id="hint" role="status"></span><div id="shot-marks" class="shot-marks" aria-label="Arremessos da rodada"></div></div>
+    </div>
+  </section>
+  <aside class="side">
+    <section id="pairing" class="panel pairing">
+      <h1>Use o celular<br>como controle</h1>
+      <p>Escaneie para entrar na partida.</p>
+      <div class="qr-wrap"><img id="qr" hidden alt="QR Code para entrar na sala"><span id="qr-placeholder" role="status">Preparando a sala…</span></div>
+      <p id="pair-status" class="pair-status" role="status"></p>
+    </section>
+    <section class="panel players">
+      <div class="section-head"><h2>Jogadores</h2><span id="count">0 / 4</span></div>
+      <ul id="players"><li class="empty">Aguardando celulares…</li></ul>
+      <div class="actions">
+        <button id="start" class="primary" type="button" disabled>Começar partida</button>
+        <button id="keyboard" class="quiet" type="button">Jogar com teclado</button>
+      </div>
+    </section>
+  </aside>
+  <section class="panel board" aria-label="Placar">
+    <div class="section-head"><h2>Placar</h2><div class="board-actions"><button id="skip" class="quiet" type="button" hidden>Pular arremesso</button><button id="back" class="quiet" type="button" hidden>Voltar à sala</button></div></div>
+    <div class="table-wrap"><table><thead id="score-head"></thead><tbody id="scores"></tbody></table></div>
+  </section>
+</main>
+</body>
+</html>
