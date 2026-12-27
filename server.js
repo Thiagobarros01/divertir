@@ -38,7 +38,7 @@ async function serve(req, res) {
       res.setHeader('Content-Type', 'application/json')
       return res.end(JSON.stringify({ address:localIP }))
     }
-    if (['/boliche','/motion-fight','/uno','/controle'].includes(url.pathname)) {
+    if (['/boliche','/motion-fight','/uno','/tenis','/controle'].includes(url.pathname)) {
       const target=url.pathname==='/controle'?'/boliche/controle.html':url.pathname+'/'
       res.writeHead(302,{Location:target+url.search})
       return res.end()

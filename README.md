@@ -29,3 +29,4 @@ O código em `docs` é publicado diretamente. As bibliotecas de QR e PeerJS est�
 - Boliche da Galera — https://thiagobarros01.github.io/divertir/boliche/
 - Motion Fight — https://thiagobarros01.github.io/divertir/motion-fight/
 - Mesa de UNO — https://thiagobarros01.github.io/divertir/uno/
+- Clube do Tênis — https://thiagobarros01.github.io/divertir/tenis/

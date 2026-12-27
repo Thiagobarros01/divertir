@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211437"><title>Clube do Tênis · Divertir</title><link rel="stylesheet" href="./style.css"></head>
+<body><header class="bar"><a href="../" class="back">← Divertir</a><button type="button" id="full" class="quiet">⛶ Tela cheia</button></header>
+<main class="layout">
+<section class="arena" aria-label="Quadra de tênis">
+  <canvas id="court" width="1100" height="630" aria-label="Quadra ilustrada com dois jogadores"></canvas>
+  <div class="score"><div><span id="name0">Azul</span><b id="set0">0</b></div><div><span id="name1">Rosa</span><b id="set1">0</b></div></div>
+  <div id="rally" class="rally" hidden></div>
+  <div id="result" class="result" hidden><span>Fim da partida</span><strong id="winner"></strong><button id="rematch">Revanche</button></div>
+  <div class="arena-foot"><strong id="event" role="status">Quadra aberta!</strong><span id="sub">Desafie a CPU ou chame alguém pelo QR</span></div>
+</section>
+<aside>
+ <section class="panel title"><h1>Clube do<br><em>Tênis</em></h1><p>Tie-break até 7, com dois pontos de vantagem.</p><button id="cpu">Jogar contra CPU</button><button id="duo" class="quiet" disabled>Duelo · 2 celulares</button></section>
+ <section class="panel"><h2>Raquete no celular</h2><p id="net">Preparando a sala…</p><a id="qr-link" hidden target="_blank" rel="noopener"><img id="qr" alt="QR Code do controle de tênis"></a><ul id="devices"></ul></section>
+ <details class="panel"><summary>Como jogar</summary><p>No celular, arraste para se mover e toque em Rebater. Ative movimento para rebater balançando o aparelho. No teclado, use ← → ou A D e Espaço para sacar e rebater.</p><p>Espere a bola chegar perto da raquete. O lado em que a bola toca na raquete muda a direção da devolução.</p></details>
+</aside>
+</main><script src="../uno/vendor/peerjs.min.js"></script><script type="module" src="./game.js"></script></body></html>
