@@ -22,3 +22,8 @@ npm.cmd start
 Abra http://localhost:3000 para teclado e servidor WebSocket local. Para testar a conexão WebRTC, abra http://localhost:3000/?p2p=1. Para sensores em celulares, publique no Pages para obter HTTPS confiável.
 
 O código em `docs` é publicado diretamente. As bibliotecas de QR e PeerJS estão incluídas localmente.
+
+## Jogos publicados
+
+- Boliche da Galera — https://thiagobarros01.github.io/divertir/
+- Motion Fight — https://thiagobarros01.github.io/divertir/motion-fight/
