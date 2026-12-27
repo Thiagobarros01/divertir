@@ -1,3 +1,5 @@
+import {Tilt,angleFromGravity,angleFromOrientation} from './tilt.js'
+
 const $=id=>document.getElementById(id)
 const room=new URLSearchParams(location.search).get('quadra')
 let key=Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('-')
@@ -64,39 +66,90 @@ function move(force=false){
 $('position').oninput=()=>move()
 $('position').onchange=()=>move(true)
 let neutral=true, gravity=null, received=false, motionCheck
+let screenAngle=null, lastOrientation=-Infinity, swingUntil=0, lastSteer=null
+const tilt=new Tilt()
+const screenRotation=()=>window.screen.orientation?.angle??window.orientation??0
+const vector=reading=>reading&&[reading.x,reading.y,reading.z].every(Number.isFinite)?[reading.x,reading.y,reading.z]:null
+function resetTilt(){
+  tilt.reset()
+  lastSteer=null
+  screenAngle=screenRotation()
+  $('control').dataset.tilt='calibrating'
+  $('sensor').textContent='Segure o celular parado na posição de jogar.'
+  $('position').value='0'
+  move(true)
+}
+function steer(angle,now){
+  if(now<swingUntil)return
+  const position=tilt.update(angle)
+  if(position===null)return
+  if($('control').dataset.tilt!=='ready'){
+    $('control').dataset.tilt='ready'
+    $('sensor').textContent='Incline para os lados e faça um balanço curto para rebater.'
+  }
+  const next=Math.round(100*position)
+  $('position').value=next
+  if(next!==lastSteer&&now-moveAt>=28){
+    lastSteer=next
+    move(true)
+  }
+}
+function orientation(event){
+  if(!usingMotion)return
+  if(screenRotation()!==screenAngle)resetTilt()
+  const angle=angleFromOrientation(event,screenAngle)
+  if(angle===null)return
+  lastOrientation=performance.now()
+  steer(angle,lastOrientation)
+}
 function motion(event){
   if(!usingMotion)return
-  const vector=reading=>reading&&[reading.x,reading.y,reading.z].every(Number.isFinite)?[reading.x,reading.y,reading.z]:null
+  const now=performance.now()
+  const raw=vector(event.accelerationIncludingGravity)
   let values=vector(event.acceleration)
-  if(!values){
-    const raw=vector(event.accelerationIncludingGravity)
-    if(!raw)return
+  if(raw){
     gravity??=raw
-    values=raw.map((value,i)=>value-gravity[i])
-    gravity=gravity.map((value,i)=>value+values[i]*.09)
+    const difference=raw.map((value,i)=>value-gravity[i])
+    values??=difference
+    const smoothing=Math.hypot(...values)>5?.035:.13
+    gravity=gravity.map((value,i)=>value+difference[i]*smoothing)
   }
+  if(!values)return
   received=true
   const force=Math.hypot(...values)
   if(force<3.1)neutral=true
+  if(force>7)swingUntil=now+175
   if(neutral&&force>8.8){neutral=false;swing()}
+  if(gravity&&now-lastOrientation>360&&force<4){
+    if(screenRotation()!==screenAngle)resetTilt()
+    steer(angleFromGravity(gravity,screenAngle),now)
+  }
 }
 addEventListener('devicemotion',motion)
+addEventListener('deviceorientation',orientation)
+$('center').onclick=resetTilt
 $('motion').onclick=async()=>{
   if(usingMotion){
     usingMotion=false
     clearTimeout(motionCheck)
     $('motion').textContent='Ativar movimento'
     $('sensor').textContent='Controle por toque'
+    $('center').hidden=true
+    $('control').dataset.tilt='off'
     return
   }
   if(!isSecureContext||!window.DeviceMotionEvent){$('sensor').textContent='Movimento precisa de HTTPS e de um celular com sensor.';return}
   try{
-    if(typeof DeviceMotionEvent.requestPermission==='function'&&await DeviceMotionEvent.requestPermission()!=='granted')throw Error('permission')
-    received=false;neutral=true;gravity=null;usingMotion=true
+    const request=type=>typeof type?.requestPermission==='function'?type.requestPermission():Promise.resolve('granted')
+    const [motionPermission]=await Promise.all([request(window.DeviceMotionEvent),request(window.DeviceOrientationEvent).catch(()=> 'denied')])
+    if(motionPermission!=='granted')throw Error('permission')
+    received=false;neutral=true;gravity=null;usingMotion=true;lastOrientation=-Infinity;swingUntil=0
+    resetTilt()
+    $('center').hidden=false
     $('motion').textContent='Desativar movimento'
-    $('sensor').textContent='Segure firme. Faça um gesto curto para rebater.'
     motionCheck=setTimeout(()=>{
       if(usingMotion&&!received)$('sensor').textContent='O navegador ainda não enviou dados dos sensores. O toque está disponível.'
+      else if(usingMotion&&tilt.center===null)$('sensor').textContent='Mantenha o aparelho parado para centralizar. Você também pode usar o toque.'
     },4000)
   }catch{$('sensor').textContent='O acesso aos sensores ficou desativado. Use o toque.'}
 }

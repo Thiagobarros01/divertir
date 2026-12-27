@@ -9,3 +9,8 @@
 .result span{color:var(--pink);font-size:.82rem;font-weight:850}
 .result strong{font:clamp(1.6rem,5vw,4.4rem)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase;color:var(--lime);text-shadow:0 4px #211333}
 .result button{width:auto;min-width:120px}
+.control .setup{display:flex;gap:7px}
+.control .setup #center{width:auto;white-space:nowrap}
+.control[data-tilt=ready] label{color:var(--lime)}
+.control[data-tilt=ready] #position{filter:drop-shadow(0 0 5px #e8fc8b4f)}
+.control[data-tilt=calibrating] #center{border-color:var(--lime)}
