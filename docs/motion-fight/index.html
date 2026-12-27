@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151313"><link rel="manifest" href="./manifest.webmanifest"><title>Motion Fight · Arena</title>  <script type="module" crossorigin src="./assets/arena-CdEeOLjR.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/motion-ZPFfjGKi.js">
+  <link rel="stylesheet" crossorigin href="./assets/motion-B6NqUGSK.css">
+</head>
+<body class="tv"><header class="top"><a class="wordmark" href="./" aria-label="Motion Fight">MOTION<span>FIGHT</span></a><div class="top-actions"><button id="sound" class="quiet" aria-pressed="true">Som ligado</button><button id="fullscreen" class="quiet">Tela cheia</button></div></header>
+<main class="layout">
+<section class="stage" aria-label="Arena 3D"><div id="scene"></div>
+<div class="hud"><section class="score"><strong>AZUL</strong><meter id="health" min="0" max="100" value="100" aria-label="Vida do Azul"></meter><meter class="stamina" id="energy" min="0" max="100" value="100" aria-label="Energia do Azul"></meter></section><div class="clock"><b id="time">1:30</b><small>ROUND 01</small></div><section class="score rival"><strong>VERMELHO</strong><meter id="enemy" min="0" max="100" value="100" aria-label="Vida do Vermelho"></meter></section></div>
+<div id="loading" class="loading" role="status">Carregando arena…</div>
+<div id="callout" class="callout" role="status" hidden><small id="callout-label"></small><strong id="callout-title"></strong><button id="again" hidden>Revanche</button></div>
+<p id="feedback" class="feedback" role="status">Arena de combate</p></section>
+<aside class="side"><section class="panel intro"><h1>Hora do<br>combate!</h1>
+<div class="actions"><button id="fight" disabled>Jogar</button><button id="training" class="quiet" disabled>Treinar</button><div id="review" class="review" hidden><button id="slow" class="quiet" type="button" aria-pressed="false">Câmera lenta</button><button id="pause" class="quiet" type="button" aria-pressed="false">Pausar</button><button id="advance" class="quiet" type="button" disabled>Próximo quadro</button></div></div></section>
+<section class="panel pair"><div class="line"><h2>Jogar com celular</h2><button id="pair" class="quiet">Gerar QR</button></div><p id="link-state" role="status">Escaneie, ensine seus gestos e jogue por movimento.</p><a id="qr-link" hidden target="_blank" rel="noopener"><img id="qr" alt="Escaneie para abrir o controle no celular"></a></section>
+<section class="panel controls"><h2>Teclado</h2><dl><div><dt><kbd>J</kbd></dt><dd>Jab</dd></div><div><dt><kbd>K</kbd></dt><dd>Direto</dd></div><div><dt><kbd>Espaço</kbd></dt><dd>Esquiva</dd></div><div><dt><kbd>L</kbd></dt><dd>Defesa</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Distância</dd></div></dl></section></aside>
+</main></body></html>

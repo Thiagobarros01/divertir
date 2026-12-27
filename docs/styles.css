@@ -191,6 +191,7 @@ body{background:radial-gradient(ellipse at 46% -15%,#38304d 0%,#191929 50%,#1212
 .ready-badge{position:absolute;top:12px;left:50%;translate:-50% 0;padding:5px 15px;border-radius:99px;background:var(--lime);color:#1a2520;font-size:clamp(13px,1.6vw,22px);font-weight:900;white-space:nowrap;box-shadow:0 3px 15px #1112228c;pointer-events:none}
 .tv-settings{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
 .tv-settings .quiet{min-height:34px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.tv-settings .game-link{text-decoration:none;display:inline-flex;align-items:center}
 #aim-assist[aria-pressed=true]{color:var(--lime)}
 @media(max-width:560px){.tv-settings .quiet{font-size:11px;min-height:29px;padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){.remote.armed .motion-trigger:after{animation:none}}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151313"><link rel="manifest" href="./manifest.webmanifest"><title>Motion Fight · Controle</title>  <script type="module" crossorigin src="./assets/controller-B7alTOgS.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/motion-ZPFfjGKi.js">
+  <link rel="stylesheet" crossorigin href="./assets/motion-B6NqUGSK.css">
+</head>
+<body class="mobile"><main class="handset"><header class="line"><a class="wordmark" href="./">MOTION<span>FIGHT</span></a><button id="fullscreen" class="quiet">Tela cheia</button></header>
+<section class="panel remote"><p id="connection" role="status">Conectando à arena…</p><h1>Vamos jogar!</h1><p id="sensor" aria-live="polite">Ative os sensores para o jogo aprender seus gestos.</p><button id="calibrate">Ativar e ensinar gestos</button>
+<ol id="steps" class="steps" hidden><li>Jab</li><li>Direto</li><li>Esquiva</li></ol>
+<div class="signal"><small>ÚLTIMO COMANDO</small><strong id="gesture">—</strong></div>
+<button id="retrain" class="quiet" hidden>Refazer calibração</button>
+<details><summary>Ajustar sensibilidade</summary><label class="sensitivity" for="sensitivity">Sensibilidade <output id="sensitivity-value" for="sensitivity">50%</output></label><input id="sensitivity" type="range" min="20" max="80" value="50"></details>
+<details><summary>Botões de controle</summary>
+<div class="pads"><button data-move="jab">Jab</button><button data-move="cross">Direto</button><button data-move="dodge">Esquiva</button><button data-move="guard">Defesa</button><button data-move="near">Aproximar</button><button data-move="far">Recuar</button></div>
+</details>
+<details><summary>Diagnóstico dos sensores</summary><p id="diagnostics">Aguardando amostras reais.</p></details></section></main></body></html>
